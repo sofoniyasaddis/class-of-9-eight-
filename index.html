@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class of 2026 - Legacy Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-zinc-950 text-zinc-100 font-sans antialiased">
+
+  <div class="absolute inset-0 opacity-[0.02] pointer-events-none bg-[radial-gradient(#eab308_1px,transparent_1px)] [background-size:16px_16px] z-0"></div>
+
+  <header class="relative bg-zinc-900/80 border-b border-zinc-800 py-16 px-6 text-center z-10 overflow-hidden">
+    <div class="absolute -top-10 -left-10 w-40 h-40 rounded-full border border-yellow-500/10 flex items-center justify-center text-yellow-500/10 text-6xl">🎓</div>
+    <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full border border-yellow-500/10 flex items-center justify-center text-yellow-500/10 text-6xl">✨</div>
+
+    <div class="max-w-3xl mx-auto relative">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 text-xs font-semibold uppercase tracking-wider mb-4">
+        <span>🎓</span> Official Senior Portal <span>✦</span> Class of 2026
+      </div>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-amber-200 to-yellow-500 font-serif">
+        THE LEGACY PORTAL
+      </h1>
+      <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto my-4"></div>
+      <p class="text-zinc-400 text-sm md:text-base max-w-md mx-auto leading-relaxed">
+        Capture memories, track upcoming milestone events, and securely preserve the history of our graduating class.
+      </p>
+    </div>
+
+    <button id="adminStatusBtn" onclick="scrollToAdmin()" class="absolute top-4 right-4 flex items-center gap-2 text-[11px] px-3 py-1.5 rounded-lg border border-zinc-800 bg-zinc-950 text-zinc-400 hover:text-white transition-all shadow-lg">
+      <span class="w-1.5 h-1.5 rounded-full bg-red-500 block" id="statusDot"></span>
+      <span id="statusText">Awaiting Council Auth</span>
+    </button>
+  </header>
+
+  <div id="userTicketsSection" class="max-w-5xl mx-auto px-4 mt-6 hidden">
+    <div class="bg-yellow-500/5 border border-yellow-500/20 p-4 rounded-xl flex flex-col gap-3">
+      <div class="flex items-center gap-2 text-yellow-400 text-xs font-bold uppercase tracking-wider">
+        <span>🎟️</span> Your Reserved Event Passes & RSVPs
+      </div>
+      <div id="userTicketsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-4 py-12 relative z-10">
+    <div class="flex flex-wrap justify-center gap-2 mb-12 pb-6 border-b border-zinc-900" id="tabsContainer"></div>
+    <div id="feedContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+  </main>
+
+  <footer id="adminSection" class="bg-zinc-900/50 border-t border-zinc-900 py-16 px-6 mt-24 relative z-10">
+    <div class="max-w-4xl mx-auto">
+      
+      <div id="adminLoginForm" class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl shadow-2xl max-w-md mx-auto text-center">
+        <div class="inline-block p-2 bg-zinc-900 rounded-full text-yellow-500 mb-3">🔒</div>
+        <h4 class="text-sm font-bold uppercase tracking-wider text-zinc-300 mb-4">Student Council Portal</h4>
+        <div class="flex gap-2">
+          <input type="password" id="passcodeInput" placeholder="Enter Security Code" class="w-full bg-zinc-900 border border-zinc-800 text-sm rounded-lg px-3 py-2 text-zinc-200 placeholder-zinc-600 font-mono focus:outline-none focus:border-zinc-700" />
+          <button onclick="attemptLogin()" class="bg-yellow-400 text-zinc-950 font-bold text-xs uppercase px-5 rounded-lg tracking-wider hover:bg-yellow-300 transition-all">Verify</button>
+        </div>
+        <p id="loginError" class="text-[11px] text-red-400 font-mono mt-2 hidden">✕ Access Refused: Code combination rejected</p>
+      </div>
+
+      <div id="councilConsoleWrapper" class="hidden space-y-8">
+        
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-4">
+          <div class="flex items-center gap-3">
+            <span class="w-3 h-3 rounded-full bg-emerald-500 block shadow-[0_0_10px_#10b981]"></span>
+            <h2 id="consoleRoleTitle" class="text-xl font-black uppercase tracking-widest text-zinc-100">Council Console</h2>
+          </div>
+          <button onclick="logoutStaff()" class="text-xs bg-zinc-950 border border-zinc-800 text-zinc-400 px-4 py-2 rounded-xl hover:text-white transition-colors font-mono">Terminate Session</button>
+        </div>
+
+        <div id="adminOnlySuite" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          
+          <div class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl space-y-4">
+            <h3 class="text-xs font-bold uppercase text-yellow-400 tracking-wider font-mono">✦ Platform Metrics</h3>
+            <div class="grid grid-cols-1 gap-3">
+              <div class="bg-zinc-900/60 p-3 rounded-xl border border-zinc-800">
+                <span class="text-[10px] text-zinc-500 uppercase block font-bold font-mono">Total RSVPs Tracked</span>
+                <span id="statRSVPs" class="text-2xl font-black font-mono text-emerald-400">0</span>
+              </div>
+              <div class="bg-zinc-900/60 p-3 rounded-xl border border-zinc-800">
+                <span class="text-[10px] text-zinc-500 uppercase block font-bold font-mono">Total Asset Nodes</span>
+                <span id="statAssetCount" class="text-2xl font-black font-mono text-zinc-200">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl lg:col-span-2 space-y-4">
+            <h3 class="text-xs font-bold uppercase text-yellow-400 tracking-wider font-mono">✦ Push New Memory / Event Announcement</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <input type="text" id="newItemName" placeholder="Title (e.g., Senior Prom Night)" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 focus:outline-none focus:border-zinc-700" />
+              <input type="text" id="newItemMeta" placeholder="Subtext / Location (e.g., Grand Ballroom)" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 focus:outline-none focus:border-zinc-700" />
+              <select id="newItemCategory" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-400 focus:outline-none focus:border-zinc-700">
+                <option value="Events">Events & Announcements</option>
+                <option value="Memories">Class Memories</option>
+                <option value="Awards">Senior Superlatives</option>
+              </select>
+              <input type="text" id="newItemImg" placeholder="Image URL (Unsplash/Imgur)" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 focus:outline-none focus:border-zinc-700" />
+              <input type="text" id="newItemDesc" placeholder="Complete timeline details or caption description..." class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 md:col-span-2 focus:outline-none focus:border-zinc-700" />
+            </div>
+            <button onclick="createNewLegacyItem()" class="w-full bg-yellow-400 text-zinc-950 font-black text-xs uppercase py-3 rounded-xl hover:bg-yellow-300 transition-all tracking-widest shadow-xl">Deploy Asset Data Node to Live Feed</button>
+          </div>
+        </div>
+
+        <div class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl shadow-xl">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-4 mb-4">
+            <h3 class="text-xs font-bold uppercase text-emerald-400 tracking-widest font-mono">✦ Realtime Attendance Pipeline</h3>
+            <span class="text-[10px] font-mono text-zinc-500 bg-zinc-900 px-2 py-1 rounded" id="queueTotalDisplay">0 RSVPs Logged</span>
+          </div>
+          <div id="councilOrdersQueue" class="space-y-3"></div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // System Architecture Configuration Variables
+    const SYSTEM_PASSCODE = "200316";
+    let isCouncilAuth = false;
+    let currentTabFilter = "All";
+
+    // Baseline Fallback Structures for Catalog Nodes
+    const INITIAL_CATALOG_STRUCTURE = [
+      { id: "init-1", title: "Grand Senior Celebration Prom", meta: "Main Campus Ballroom", category: "Events", desc: "Our definitive final celebration gather evening event. Formal dress code applies.", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80" },
+      { id: "init-2", title: "Late Night Study Sessions Layout", meta: "Library Hall B", category: "Memories", desc: "Candid capture of the infinite coffee loops during finals week preparation cycles.", img: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    // Local Storage Hydration Controllers
+    let legacyCatalog = JSON.parse(localStorage.getItem('legacy_catalog_data'));
+    if (!legacyCatalog || legacyCatalog.length === 0) {
+      legacyCatalog = INITIAL_CATALOG_STRUCTURE;
+      localStorage.setItem('legacy_catalog_data', JSON.stringify(legacyCatalog));
+    }
+
+    let rsvpList = JSON.parse(localStorage.getItem('global_reservations_data')) || [];
+    let localRSVPTickets = JSON.parse(localStorage.getItem('my_class_rsvps')) || [];
+
+    // Unified Pipeline Core Syncer
+    function syncApplicationState() {
+      renderNavigationTabs();
+      renderMainFeed();
+      renderUserPersonalTickets();
+      renderCouncilQueueView();
+      updateAnalyticsMetrics();
+    }
+
+    // Navigation Tabs Engine
+    function renderNavigationTabs() {
+      const targetBox = document.getElementById('tabsContainer');
+      targetBox.innerHTML = '';
+      const listTypes = ["All", ...new Set(legacyCatalog.map(x => x.category))];
+
+      listTypes.forEach(category => {
+        const tabBtn = document.createElement('button');
+        tabBtn.innerText = category;
+        tabBtn.className = `px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${currentTabFilter === category ? 'bg-yellow-400 text-zinc-950 shadow-lg' : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-800'}`;
+        tabBtn.onclick = () => { 
+          currentTabFilter = category; 
+          renderNavigationTabs(); 
+          renderMainFeed(); 
+        };
+        targetBox.appendChild(tabBtn);
+      });
+    }
+
+    // Feed Generation Pipeline
+    function renderMainFeed() {
+      const streamContainer = document.getElementById('feedContainer');
+      streamContainer.innerHTML = '';
+      const outputData = currentTabFilter === "All" ? legacyCatalog : legacyCatalog.filter(i => i.category === currentTabFilter);
+
+      outputData.forEach(node => {
+        streamContainer.innerHTML += `
+          <div class="group bg-zinc-900/40 border border-zinc-900 hover:border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300">
+            <div>
+              <div class="h-44 w-full bg-zinc-800 overflow-hidden relative">
+                <img src="${node.img}" alt="${node.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+                <span class="absolute top-3 left-3 bg-zinc-950/80 backdrop-blur-md text-[10px] text-yellow-400 uppercase tracking-widest px-2.5 py-1 rounded-md font-bold border border-yellow-500/20">${node.category}</span>
+              </div>
+              <div class="p-5">
+                <div class="flex justify-between items-start gap-2">
+                  <h3 class="font-bold text-lg text-zinc-100 group-hover:text-yellow-400 transition-colors">${node.title}</h3>
+                  <span class="font-mono text-xs text-zinc-500 bg-zinc-950 px-2 py-0.5 rounded border border-zinc-900">${node.meta || 'General'}</span>
+                </div>
+                <p class="text-xs text-zinc-400 mt-2 leading-relaxed">${node.desc}</p>
+              </div>
+            </div>
+            <div class="px-5 pb-5 pt-2">
+              <button onclick="dispatchRSVP('${node.title.replace(/'/g, "\\'")}')" class="w-full bg-gradient-to-r from-yellow-600 to-yellow-500 hover:from-yellow-500 hover:to-yellow-400 text-zinc-950 font-black text-xs uppercase py-2.5 rounded-xl shadow-md tracking-wider flex items-center justify-center gap-2"><span>🎟️</span> Register / Claim Pass</button>
+              ${isCouncilAuth ? `
+                <div class="mt-3 pt-2 border-t border-zinc-800 flex items-center justify-between">
+                  <button onclick="deleteAssetNode('${node.id}')" class="text-[10px] bg-red-950/40 border border-red-900 text-red-400 px-2 py-1 rounded hover:bg-red-900 hover:text-white transition-all">Purge Data Node</button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Ticket Claim and Allocation Logic 
+    window.dispatchRSVP = function(titleText) {
+      const nameInp = prompt(`Enter Student Name for ticket allocation confirmation:`);
+      if (!nameInp || nameInp.trim() === "") return;
+
+      const randomTicketID = Math.floor(100000 + Math.random() * 900000);
+      const payloadObject = {
+        id: "rsvp-" + Date.now() + "-" + randomTicketID,
+        ticketNumber: randomTicketID,
+        studentName: nameInp.trim(),
+        targetEvent: titleText,
+        status: "Active Verified Attendance",
