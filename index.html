@@ -8,20 +8,20 @@
 </head>
 <body class="min-h-screen bg-zinc-950 text-zinc-100 font-sans antialiased">
 
-  <div class="absolute inset-0 opacity-[0.02] pointer-events-none bg-[radial-gradient(#eab308_1px,transparent_1px)] [background-size:16px_16px] z-0"></div>
+  <div class="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px] z-0"></div>
 
-  <header class="relative bg-zinc-900/80 border-b border-zinc-800 py-16 px-6 text-center z-10 overflow-hidden">
-    <div class="absolute -top-10 -left-10 w-40 h-40 rounded-full border border-yellow-500/10 flex items-center justify-center text-yellow-500/10 text-6xl">🎓</div>
-    <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full border border-yellow-500/10 flex items-center justify-center text-yellow-500/10 text-6xl">✨</div>
+  <header class="relative bg-gradient-to-b from-blue-950/20 to-zinc-900/80 border-b border-blue-950/40 py-16 px-6 text-center z-10 overflow-hidden">
+    <div class="absolute -top-10 -left-10 w-40 h-40 rounded-full border border-blue-500/10 flex items-center justify-center text-blue-500/10 text-6xl">🎓</div>
+    <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full border border-blue-500/10 flex items-center justify-center text-blue-500/10 text-6xl">✨</div>
 
     <div class="max-w-3xl mx-auto relative">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-yellow-400 text-xs font-semibold uppercase tracking-wider mb-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
         <span>🎓</span> Official Senior Portal <span>✦</span> Class of 2026
       </div>
-      <h1 class="text-4xl md:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-amber-200 to-yellow-500 font-serif">
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-200 to-blue-600 font-serif">
         THE LEGACY PORTAL
       </h1>
-      <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto my-4"></div>
+      <div class="w-24 h-0.5 bg-gradient-to-r from-transparent via-blue-500 to-transparent mx-auto my-4"></div>
       <p class="text-zinc-400 text-sm md:text-base max-w-md mx-auto leading-relaxed">
         Capture memories, track upcoming milestone events, and securely preserve the history of our graduating class.
       </p>
@@ -34,8 +34,8 @@
   </header>
 
   <div id="userTicketsSection" class="max-w-5xl mx-auto px-4 mt-6 hidden">
-    <div class="bg-yellow-500/5 border border-yellow-500/20 p-4 rounded-xl flex flex-col gap-3">
-      <div class="flex items-center gap-2 text-yellow-400 text-xs font-bold uppercase tracking-wider">
+    <div class="bg-blue-950/20 border border-blue-500/30 p-4 rounded-xl flex flex-col gap-3">
+      <div class="flex items-center gap-2 text-blue-400 text-xs font-bold uppercase tracking-wider">
         <span>🎟️</span> Your Reserved Event Passes & RSVPs
       </div>
       <div id="userTicketsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -47,15 +47,15 @@
     <div id="feedContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
   </main>
 
-  <footer id="adminSection" class="bg-zinc-900/50 border-t border-zinc-900 py-16 px-6 mt-24 relative z-10">
+  <footer id="adminSection" class="bg-gradient-to-t from-zinc-950 to-zinc-900/50 border-t border-blue-950/40 py-16 px-6 mt-24 relative z-10">
     <div class="max-w-4xl mx-auto">
       
       <div id="adminLoginForm" class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl shadow-2xl max-w-md mx-auto text-center">
-        <div class="inline-block p-2 bg-zinc-900 rounded-full text-yellow-500 mb-3">🔒</div>
+        <div class="inline-block p-2 bg-zinc-900 rounded-full text-blue-500 mb-3">🔒</div>
         <h4 class="text-sm font-bold uppercase tracking-wider text-zinc-300 mb-4">Student Council Portal</h4>
         <div class="flex gap-2">
-          <input type="password" id="passcodeInput" placeholder="Enter Security Code" class="w-full bg-zinc-900 border border-zinc-800 text-sm rounded-lg px-3 py-2 text-zinc-200 placeholder-zinc-600 font-mono focus:outline-none focus:border-zinc-700" />
-          <button onclick="attemptLogin()" class="bg-yellow-400 text-zinc-950 font-bold text-xs uppercase px-5 rounded-lg tracking-wider hover:bg-yellow-300 transition-all">Verify</button>
+          <input type="password" id="passcodeInput" placeholder="Enter Security Code" class="w-full bg-zinc-900 border border-zinc-800 text-sm rounded-lg px-3 py-2 text-zinc-200 placeholder-zinc-600 font-mono focus:outline-none focus:border-blue-900" />
+          <button onclick="attemptLogin()" class="bg-blue-600 text-white font-bold text-xs uppercase px-5 rounded-lg tracking-wider hover:bg-blue-500 transition-all">Verify</button>
         </div>
         <p id="loginError" class="text-[11px] text-red-400 font-mono mt-2 hidden">✕ Access Refused: Code combination rejected</p>
       </div>
@@ -73,7 +73,7 @@
         <div id="adminOnlySuite" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           
           <div class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl space-y-4">
-            <h3 class="text-xs font-bold uppercase text-yellow-400 tracking-wider font-mono">✦ Platform Metrics</h3>
+            <h3 class="text-xs font-bold uppercase text-blue-400 tracking-wider font-mono">✦ Platform Metrics</h3>
             <div class="grid grid-cols-1 gap-3">
               <div class="bg-zinc-900/60 p-3 rounded-xl border border-zinc-800">
                 <span class="text-[10px] text-zinc-500 uppercase block font-bold font-mono">Total RSVPs Tracked</span>
@@ -87,19 +87,19 @@
           </div>
 
           <div class="bg-zinc-950 border border-zinc-800 p-6 rounded-2xl lg:col-span-2 space-y-4">
-            <h3 class="text-xs font-bold uppercase text-yellow-400 tracking-wider font-mono">✦ Push New Memory / Event Announcement</h3>
+            <h3 class="text-xs font-bold uppercase text-blue-400 tracking-wider font-mono">✦ Push New Memory / Event Announcement</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <input type="text" id="newItemName" placeholder="Title (e.g., Senior Prom Night)" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 focus:outline-none focus:border-zinc-700" />
-              <input type="text" id="newItemMeta" placeholder="Subtext / Location (e.g., Grand Ballroom)" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 focus:outline-none focus:border-zinc-700" />
-              <select id="newItemCategory" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-400 focus:outline-none focus:border-zinc-700">
+              <input type="text" id="newItemName" placeholder="Title (e.g., Senior Prom Night)" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 focus:outline-none focus:border-blue-900" />
+              <input type="text" id="newItemMeta" placeholder="Subtext / Location (e.g., Grand Ballroom)" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 focus:outline-none focus:border-blue-900" />
+              <select id="newItemCategory" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-400 focus:outline-none focus:border-blue-900">
                 <option value="Events">Events & Announcements</option>
                 <option value="Memories">Class Memories</option>
                 <option value="Awards">Senior Superlatives</option>
               </select>
-              <input type="text" id="newItemImg" placeholder="Image URL (Unsplash/Imgur)" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 focus:outline-none focus:border-zinc-700" />
-              <input type="text" id="newItemDesc" placeholder="Complete timeline details or caption description..." class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 md:col-span-2 focus:outline-none focus:border-zinc-700" />
+              <input type="text" id="newItemImg" placeholder="Image URL (Unsplash/Imgur)" class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 focus:outline-none focus:border-blue-900" />
+              <input type="text" id="newItemDesc" placeholder="Complete timeline details or caption description..." class="bg-zinc-900 border border-zinc-800 text-xs rounded-xl p-2.5 text-zinc-200 md:col-span-2 focus:outline-none focus:border-blue-900" />
             </div>
-            <button onclick="createNewLegacyItem()" class="w-full bg-yellow-400 text-zinc-950 font-black text-xs uppercase py-3 rounded-xl hover:bg-yellow-300 transition-all tracking-widest shadow-xl">Deploy Asset Data Node to Live Feed</button>
+            <button onclick="createNewLegacyItem()" class="w-full bg-blue-600 text-white font-black text-xs uppercase py-3 rounded-xl hover:bg-blue-500 transition-all tracking-widest shadow-xl">Deploy Asset Data Node to Live Feed</button>
           </div>
         </div>
 
@@ -116,18 +116,16 @@
   </footer>
 
   <script>
-    // System Architecture Configuration Variables
     const SYSTEM_PASSCODE = "200316";
     let isCouncilAuth = false;
     let currentTabFilter = "All";
 
-    // Baseline Fallback Structures for Catalog Nodes
     const INITIAL_CATALOG_STRUCTURE = [
       { id: "init-1", title: "Grand Senior Celebration Prom", meta: "Main Campus Ballroom", category: "Events", desc: "Our definitive final celebration gather evening event. Formal dress code applies.", img: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=600&q=80" },
       { id: "init-2", title: "Late Night Study Sessions Layout", meta: "Library Hall B", category: "Memories", desc: "Candid capture of the infinite coffee loops during finals week preparation cycles.", img: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80" }
     ];
 
-    // Local Storage Hydration Controllers
+    // Local Storage Setup Hydration
     let legacyCatalog = JSON.parse(localStorage.getItem('legacy_catalog_data'));
     if (!legacyCatalog || legacyCatalog.length === 0) {
       legacyCatalog = INITIAL_CATALOG_STRUCTURE;
@@ -137,7 +135,7 @@
     let rsvpList = JSON.parse(localStorage.getItem('global_reservations_data')) || [];
     let localRSVPTickets = JSON.parse(localStorage.getItem('my_class_rsvps')) || [];
 
-    // Unified Pipeline Core Syncer
+    // Global Sync Command Interface
     function syncApplicationState() {
       renderNavigationTabs();
       renderMainFeed();
@@ -146,7 +144,7 @@
       updateAnalyticsMetrics();
     }
 
-    // Navigation Tabs Engine
+    // Interactive Tab Generation Layouts
     function renderNavigationTabs() {
       const targetBox = document.getElementById('tabsContainer');
       targetBox.innerHTML = '';
@@ -155,7 +153,7 @@
       listTypes.forEach(category => {
         const tabBtn = document.createElement('button');
         tabBtn.innerText = category;
-        tabBtn.className = `px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${currentTabFilter === category ? 'bg-yellow-400 text-zinc-950 shadow-lg' : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-800'}`;
+        tabBtn.className = `px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all ${currentTabFilter === category ? 'bg-blue-600 text-white shadow-lg' : 'bg-zinc-900 text-zinc-400 hover:bg-zinc-800'}`;
         tabBtn.onclick = () => { 
           currentTabFilter = category; 
           renderNavigationTabs(); 
@@ -165,43 +163,57 @@
       });
     }
 
-    // Feed Generation Pipeline
+    // Secure Data Card Pipeline Renderer
     function renderMainFeed() {
       const streamContainer = document.getElementById('feedContainer');
       streamContainer.innerHTML = '';
       const outputData = currentTabFilter === "All" ? legacyCatalog : legacyCatalog.filter(i => i.category === currentTabFilter);
 
       outputData.forEach(node => {
-        streamContainer.innerHTML += `
-          <div class="group bg-zinc-900/40 border border-zinc-900 hover:border-zinc-800 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300">
-            <div>
-              <div class="h-44 w-full bg-zinc-800 overflow-hidden relative">
-                <img src="${node.img}" alt="${node.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
-                <span class="absolute top-3 left-3 bg-zinc-950/80 backdrop-blur-md text-[10px] text-yellow-400 uppercase tracking-widest px-2.5 py-1 rounded-md font-bold border border-yellow-500/20">${node.category}</span>
-              </div>
-              <div class="p-5">
-                <div class="flex justify-between items-start gap-2">
-                  <h3 class="font-bold text-lg text-zinc-100 group-hover:text-yellow-400 transition-colors">${node.title}</h3>
-                  <span class="font-mono text-xs text-zinc-500 bg-zinc-950 px-2 py-0.5 rounded border border-zinc-900">${node.meta || 'General'}</span>
-                </div>
-                <p class="text-xs text-zinc-400 mt-2 leading-relaxed">${node.desc}</p>
-              </div>
+        const cardNode = document.createElement('div');
+        cardNode.className = "group bg-zinc-900/40 border border-zinc-900 hover:border-blue-950/60 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300";
+        
+        cardNode.innerHTML = `
+          <div>
+            <div class="h-44 w-full bg-zinc-800 overflow-hidden relative">
+              <img src="${node.img}" alt="${node.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy">
+              <span class="absolute top-3 left-3 bg-zinc-950/80 backdrop-blur-md text-[10px] text-blue-400 uppercase tracking-widest px-2.5 py-1 rounded-md font-bold border border-blue-500/20">${node.category}</span>
             </div>
-            <div class="px-5 pb-5 pt-2">
-              <button onclick="dispatchRSVP('${node.title.replace(/'/g, "\\'")}')" class="w-full bg-gradient-to-r from-yellow-600 to-yellow-500 hover:from-yellow-500 hover:to-yellow-400 text-zinc-950 font-black text-xs uppercase py-2.5 rounded-xl shadow-md tracking-wider flex items-center justify-center gap-2"><span>🎟️</span> Register / Claim Pass</button>
-              ${isCouncilAuth ? `
-                <div class="mt-3 pt-2 border-t border-zinc-800 flex items-center justify-between">
-                  <button onclick="deleteAssetNode('${node.id}')" class="text-[10px] bg-red-950/40 border border-red-900 text-red-400 px-2 py-1 rounded hover:bg-red-900 hover:text-white transition-all">Purge Data Node</button>
-                </div>
-              ` : ''}
+            <div class="p-5">
+              <div class="flex justify-between items-start gap-2">
+                <h3 class="font-bold text-lg text-zinc-100 group-hover:text-blue-400 transition-colors title-field">${node.title}</h3>
+                <span class="font-mono text-xs text-zinc-500 bg-zinc-950 px-2 py-0.5 rounded border border-zinc-900">${node.meta || 'General'}</span>
+              </div>
+              <p class="text-xs text-zinc-400 mt-2 leading-relaxed">${node.desc}</p>
             </div>
           </div>
+          <div class="px-5 pb-5 pt-2">
+            <button class="claim-btn w-full bg-gradient-to-r from-blue-700 to-blue-500 hover:from-blue-600 hover:to-blue-400 text-white font-black text-xs uppercase py-2.5 rounded-xl shadow-md tracking-wider flex items-center justify-center gap-2"><span>🎟️</span> Register / Claim Pass</button>
+            ${isCouncilAuth ? `
+              <div class="mt-3 pt-2 border-t border-zinc-800 flex items-center justify-between">
+                <button class="purge-btn text-[10px] bg-red-950/40 border border-red-900 text-red-400 px-2 py-1 rounded hover:bg-red-900 hover:text-white transition-all">Purge Data Node</button>
+              </div>
+            ` : ''}
+          </div>
         `;
+
+        // Direct Event Listener Hook Injection to avoid String Escaping Bugs
+        cardNode.querySelector('.claim-btn').addEventListener('click', () => {
+          dispatchRSVP(node.title);
+        });
+
+        if (isCouncilAuth) {
+          cardNode.querySelector('.purge-btn').addEventListener('click', () => {
+            deleteAssetNode(node.id);
+          });
+        }
+
+        streamContainer.appendChild(cardNode);
       });
     }
 
-    // Ticket Claim and Allocation Logic 
-    window.dispatchRSVP = function(titleText) {
+    // Reservation Management Framework
+    function dispatchRSVP(titleText) {
       const nameInp = prompt(`Enter Student Name for ticket allocation confirmation:`);
       if (!nameInp || nameInp.trim() === "") return;
 
@@ -212,3 +224,175 @@
         studentName: nameInp.trim(),
         targetEvent: titleText,
         status: "Active Verified Attendance",
+        timestamp: Date.now()
+      };
+
+      rsvpList.push(payloadObject);
+      localStorage.setItem('global_reservations_data', JSON.stringify(rsvpList));
+
+      localRSVPTickets.push(randomTicketID);
+      localStorage.setItem('my_class_rsvps', JSON.stringify(localRSVPTickets));
+
+      alert(`🎉 Pass Issued Successfully! Your Ticket Reference Code: C26-${randomTicketID}`);
+      syncApplicationState();
+    }
+
+    // User Local Ticket Pipeline Interface Renderer
+    function renderUserPersonalTickets() {
+      const hostSection = document.getElementById('userTicketsSection');
+      const innerContainer = document.getElementById('userTicketsContainer');
+      innerContainer.innerHTML = '';
+
+      const matchedList = rsvpList.filter(entry => localRSVPTickets.includes(entry.ticketNumber));
+      if (matchedList.length === 0) { hostSection.classList.add('hidden'); return; }
+      hostSection.classList.remove('hidden');
+
+      matchedList.forEach(ticket => {
+        innerContainer.innerHTML += `
+          <div class="p-4 bg-zinc-900/90 border border-blue-500/20 rounded-xl flex flex-col justify-between gap-2">
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-xs font-black bg-zinc-950 px-2 py-1 rounded text-blue-400">TICKET: C26-${ticket.ticketNumber}</span>
+              <span class="text-[10px] font-mono bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded uppercase font-bold">${ticket.status}</span>
+            </div>
+            <div class="text-sm font-semibold text-zinc-200">${ticket.targetEvent}</div>
+            <div class="text-xs text-zinc-500 font-mono">Holder Reference: ${ticket.studentName}</div>
+          </div>
+        `;
+      });
+    }
+
+    // Data Analytics Counter Sync Hooks
+    function updateAnalyticsMetrics() {
+      document.getElementById('statRSVPs').innerText = rsvpList.length;
+      document.getElementById('statAssetCount').innerText = legacyCatalog.length;
+    }
+
+    // Attendance Queue Monitor Controller View
+    function renderCouncilQueueView() {
+      const renderQueue = document.getElementById('councilOrdersQueue');
+      renderQueue.innerHTML = '';
+
+      document.getElementById('queueTotalDisplay').innerText = `${rsvpList.length} Access Credentials Registered`;
+
+      if (rsvpList.length === 0) {
+        renderQueue.innerHTML = `<p class="text-xs text-zinc-500 text-center py-8 font-mono">No external attendance payloads recorded on local portal terminal cluster.</p>`;
+        return;
+      }
+
+      rsvpList.forEach(record => {
+        const itemRow = document.createElement('div');
+        itemRow.className = "flex flex-col md:flex-row justify-between md:items-center p-4 bg-zinc-900 border border-zinc-800 rounded-2xl gap-4 font-mono text-xs";
+        
+        itemRow.innerHTML = `
+          <div class="flex items-center gap-4">
+            <div class="bg-blue-500/10 border border-blue-500/20 px-3 py-2 rounded-xl text-center min-w-[100px]">
+              <p class="text-[8px] text-zinc-500 font-black tracking-widest">TICKET REF</p>
+              <p class="text-sm font-black text-blue-400">#${record.ticketNumber}</p>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-zinc-100 font-sans">${record.targetEvent}</p>
+              <p class="text-[11px] text-zinc-400 mt-0.5">Student: ${record.studentName}</p>
+            </div>
+          </div>
+          <div>
+            <button class="void-btn text-zinc-500 hover:text-red-400 px-3 py-1 bg-zinc-950 border border-zinc-800 rounded-lg transition-colors">Void Pass</button>
+          </div>
+        `;
+
+        itemRow.querySelector('.void-btn').addEventListener('click', () => {
+          terminateTicketRecord(record.id);
+        });
+
+        renderQueue.appendChild(itemRow);
+      });
+    }
+
+    // Deployment Engine Mutations Actions Pushes
+    window.createNewLegacyItem = function() {
+      const title = document.getElementById('newItemName').value.trim();
+      const meta = document.getElementById('newItemMeta').value.trim();
+      const cat = document.getElementById('newItemCategory').value;
+      const desc = document.getElementById('newItemDesc').value.trim();
+      let img = document.getElementById('newItemImg').value.trim();
+
+      if (!title || !desc) { alert("🚨 Missing content information metrics parameters."); return; }
+      if (!img) img = "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80";
+
+      const payload = { title, meta, category: cat, desc, img, id: "node-" + Date.now() };
+      
+      legacyCatalog.push(payload);
+      localStorage.setItem('legacy_catalog_data', JSON.stringify(legacyCatalog));
+
+      alert("🎉 Legacy information structural unit cataloged perfectly!");
+      
+      document.getElementById('newItemName').value = '';
+      document.getElementById('newItemMeta').value = '';
+      document.getElementById('newItemDesc').value = '';
+      document.getElementById('newItemImg').value = '';
+      
+      syncApplicationState();
+    };
+
+    // Asset Cards Purging Hook Trigger Action
+    function deleteAssetNode(id) {
+      if (confirm("Confirm structural deletion sequence of legacy card element item?")) {
+        legacyCatalog = legacyCatalog.filter(node => node.id !== id);
+        localStorage.setItem('legacy_catalog_data', JSON.stringify(legacyCatalog));
+        syncApplicationState();
+      }
+    }
+
+    // Admission Log Access Voider Interface Hook
+    function terminateTicketRecord(id) {
+      if (confirm("Revoke credentials entry permissions authorization log?")) {
+        rsvpList = rsvpList.filter(record => record.id !== id);
+        localStorage.setItem('global_reservations_data', JSON.stringify(rsvpList));
+        syncApplicationState();
+      }
+    }
+
+    // Portal Access Verification System Code Check
+    window.attemptLogin = function() {
+      const entryCode = document.getElementById('passcodeInput').value;
+      const errorField = document.getElementById('loginError');
+
+      if (entryCode === SYSTEM_PASSCODE) {
+        isCouncilAuth = true;
+        errorField.classList.add('hidden');
+        document.getElementById('adminLoginForm').classList.add('hidden');
+        document.getElementById('councilConsoleWrapper').classList.remove('hidden');
+
+        document.getElementById('statusDot').className = "w-1.5 h-1.5 rounded-full bg-emerald-400 block animate-pulse";
+        document.getElementById('statusText').innerText = "Council Workspace Session Active";
+        
+        syncApplicationState();
+      } else {
+        errorField.classList.remove('hidden');
+      }
+    };
+
+    // Session Destruction Logging Out System Code
+    window.logoutStaff = function() {
+      isCouncilAuth = false;
+      document.getElementById('passcodeInput').value = '';
+      document.getElementById('adminLoginForm').classList.remove('hidden');
+      document.getElementById('councilConsoleWrapper').classList.add('hidden');
+
+      document.getElementById('statusDot').className = "w-1.5 h-1.5 rounded-full bg-emerald-400 block animate-pulse";
+      document.getElementById('statusText').innerText = "Offline Memory Cluster Synchronized";
+      
+      syncApplicationState();
+    };
+
+    // Interface Motion Layouts Scroll Utilities Triggers
+    window.scrollToAdmin = function() {
+      document.getElementById('adminSection').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // Global Initialization Initialization Sequences Elements Runs Execution Loops
+    document.getElementById('statusDot').className = "w-1.5 h-1.5 rounded-full bg-emerald-400 block animate-pulse";
+    document.getElementById('statusText').innerText = "Offline Memory Cluster Synchronized";
+    syncApplicationState();
+  </script>
+</body>
+</html>
